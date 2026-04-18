@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base & Reset                                                       */
+/* ------------------------------------------------------------------ */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-surface-base text-text-primary font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-border-light rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-orange;
+  }
+
+  ::selection {
+    @apply bg-brand-orange/30 text-text-primary;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Component Utilities                                                */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .glass-card {
+    @apply bg-surface-card/80 backdrop-blur-xl border border-surface-border rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 ease-out;
+  }
+
+  .glass-card-hover:hover {
+    @apply bg-surface-card-hover border-brand-orange/30 shadow-glow -translate-y-1;
+  }
+
+  .btn-primary {
+    @apply bg-brand-orange text-white font-semibold px-5 py-2.5 rounded-xl
+           transition-all duration-200 ease-out
+           hover:bg-brand-orange-light hover:shadow-glow
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-card text-text-primary border border-surface-border
+           font-medium px-5 py-2.5 rounded-xl
+           transition-all duration-200 ease-out
+           hover:border-brand-orange/40 hover:bg-surface-card-hover;
+  }
+
+  .input-field {
+    @apply bg-surface-dark border border-surface-border rounded-xl
+           px-4 py-3 text-text-primary placeholder-text-muted
+           transition-all duration-200 ease-out
+           focus:outline-none focus:border-brand-orange/60 focus:ring-2 focus:ring-brand-orange/20;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-orange {
+    @apply badge bg-brand-orange/15 text-brand-orange border border-brand-orange/25;
+  }
+
+  .badge-grey {
+    @apply badge bg-surface-border/40 text-text-secondary border border-surface-border;
+  }
+
+  .skeleton {
+    @apply bg-surface-border/30 rounded-lg animate-pulse;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-text-primary tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-text-secondary text-sm mt-1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Ambient Background Glow                                            */
+/* ------------------------------------------------------------------ */
+.ambient-glow {
+  position: fixed;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(249,115,22,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow-secondary {
+  position: fixed;
+  bottom: -300px;
+  left: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(249,115,22,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
